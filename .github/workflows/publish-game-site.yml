@@ -1,3 +1,4 @@
+
 name: Publish mystery game site and host dashboard
 
 on:
@@ -28,10 +29,10 @@ jobs:
       artifact-id: ${{ steps.upload.outputs.artifact_id }}
     steps:
       - name: Check out the publisher repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Check out private game content
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: ${{ vars.GAME_CONTENT_REPO }}
           ref: main
@@ -39,7 +40,7 @@ jobs:
           path: game-content
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -80,11 +81,11 @@ jobs:
           HTML
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload the generated site
         id: upload
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
           retention-days: 1
@@ -127,7 +128,7 @@ jobs:
 
       - name: Publish the site
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Show the organizer dashboard URL
         if: inputs.action == 'publish'
